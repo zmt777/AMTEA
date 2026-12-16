@@ -65,28 +65,6 @@ Each task maintains its own population. Binary tournament selection uses non-dom
 ### Selective knowledge transfer
 
 Two routes connect the task populations:
-
-```mermaid
-flowchart LR
-    subgraph W[Warning-score cluster]
-        FMT[FMT: warning score]
-        FAT1[FAT1: internal abnormality]
-        FAT2[FAT2: external coupling]
-        FMT <--> FAT1
-        FMT <--> FAT2
-        FAT1 <--> FAT2
-    end
-    subgraph E[Network-entropy cluster]
-        NMT[NMT: total entropy]
-        NAT1[NAT1: node entropy]
-        NAT2[NAT2: edge entropy]
-        NMT <--> NAT1
-        NMT <--> NAT2
-        NAT1 <--> NAT2
-    end
-    FMT <-->|Inter-cluster route| NMT
-```
-
 Arrows show eligible connections; activation is selective. Screening uses populations saved after the within-task updates:
 
 - **Intra-cluster:** a source must have greater recent relative progress than the target. Among eligible sources in the same cluster, select the one with the smallest population distance and activate transfer only below $\theta_{within}$.
@@ -139,7 +117,7 @@ The manuscript reports the largest mean HV for AMTEA on 188 of 218 warning-score
 | File or group | Purpose |
 | --- | --- |
 | [`code/FENJIEWUSHANG.m`](code/FENJIEWUSHANG.m) | Entry point for the newly shared six-task experiment workflow |
-| [`Init_Main_Population.m`](code/Init_Main_Population.m), [`Init_Main_Population1.m`](code/Init_Main_Population1.m) | Population initialization routines |
+| [`Init_Main_Population.m`](code/Init_Main_Population.m)| Population initialization routines |
 | `code/Task_Function*.m` | Biological-objective evaluations and offspring-evaluation variants |
 | [`gai1.m`](code/gai1.m), [`generateAuxiliaryOffspring.m`](code/generateAuxiliaryOffspring.m) | Offspring generation |
 | [`SKT_final.m`](code/SKT_final.m), [`generate_offspring.m`](code/generate_offspring.m), [`get_task_group_two.m`](code/get_task_group_two.m) | Task grouping and transfer routines |
