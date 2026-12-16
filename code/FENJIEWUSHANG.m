@@ -44,11 +44,11 @@ parfor fnum = 50:106
         S = 5;
         
         [P1, iv1, sv1, mask1, Dec1] = Init_Main_Population(popnum, D, S, test_adjacency, @Task_Function1);
-        [P2, iv2, sv2, mask2, Dec2] = Init_Main_Population1(popnum, D, S, test_adjacency, @Task_Function2);
-        [P3, iv3, sv3, mask3, Dec3] = Init_Main_Population1(popnum, D, S, test_adjacency, @Task_Function3);
+        [P2, iv2, sv2, mask2, Dec2] = Init_Main_Population(popnum, D, S, test_adjacency, @Task_Function2);
+        [P3, iv3, sv3, mask3, Dec3] = Init_Main_Population(popnum, D, S, test_adjacency, @Task_Function3);
         [P4, iv4, sv4, mask4, Dec4] = Init_Main_Population(popnum, D, S, test_adjacency, @Task_Function4);
-        [P5, iv5, sv5, mask5, Dec5] = Init_Main_Population1(popnum, D, S, test_adjacency, @Task_Function5);
-        [P6, iv6, sv6, mask6, Dec6] = Init_Main_Population1(popnum, D, S, test_adjacency, @Task_Function6);
+        [P5, iv5, sv5, mask5, Dec5] = Init_Main_Population(popnum, D, S, test_adjacency, @Task_Function5);
+        [P6, iv6, sv6, mask6, Dec6] = Init_Main_Population(popnum, D, S, test_adjacency, @Task_Function6);
         
         initial_P = {P1, P2, P3, P4, P5, P6};
         initial_iv = {iv1, iv2, iv3, iv4, iv5, iv6};
